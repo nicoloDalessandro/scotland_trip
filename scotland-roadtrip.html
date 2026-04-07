@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scotland Road Trip — 7 Giorni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e1a12;
+    --paper: #f5f0e8;
+    --cream: #ede8dc;
+    --gold: #b8892e;
+    --gold-light: #d4a84b;
+    --moss: #2d4a32;
+    --heather: #6b4f7a;
+    --slate: #3d5060;
+    --mist: #8fa8a0;
+    --red: #8b2a2a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 80%, rgba(45,74,50,0.5) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 20%, rgba(107,79,122,0.3) 0%, transparent 50%),
+      radial-gradient(ellipse 40% 80% at 60% 60%, rgba(61,80,96,0.2) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(245,240,232,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,240,232,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 2rem 3rem;
+    position: relative; z-index: 2;
+    border-bottom: 1px solid rgba(245,240,232,0.1);
+  }
+
+  .hero-nav .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    color: var(--gold-light);
+  }
+
+  .hero-nav .badges {
+    display: flex; gap: 0.6rem; flex-wrap: wrap;
+  }
+
+  .badge {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgba(245,240,232,0.25);
+    border-radius: 2rem;
+    color: rgba(245,240,232,0.7);
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 3rem 3rem 2rem;
+    position: relative; z-index: 2;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.92;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 300;
+    color: rgba(245,240,232,0.6);
+    margin-top: 1.5rem;
+    max-width: 520px;
+    line-height: 1.6;
+  }
+
+  .hero-stats {
+    display: flex; gap: 3rem;
+    padding: 2rem 3rem;
+    position: relative; z-index: 2;
+    border-top: 1px solid rgba(245,240,232,0.1);
+  }
+
+  .stat { }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--paper);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: rgba(245,240,232,0.4);
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  /* ── INTRO STRIP ── */
+  .intro-strip {
+    background: var(--gold);
+    padding: 1.2rem 3rem;
+    display: flex; align-items: center; gap: 2rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .intro-strip::-webkit-scrollbar { display: none; }
+
+  .strip-item {
+    white-space: nowrap;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    display: flex; align-items: center; gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .strip-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--ink);
+    opacity: 0.4;
+  }
+
+  /* ── DAYS SECTION ── */
+  .days-section {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 3rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(14,26,18,0.12);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .section-sub {
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--mist);
+    text-transform: uppercase;
+  }
+
+  /* ── DAY CARD ── */
+  .day-card {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 0;
+    border: 1px solid rgba(14,26,18,0.1);
+    border-radius: 4px;
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+    background: #fff;
+  }
+
+  .day-card:hover {
+    box-shadow: 0 8px 40px rgba(14,26,18,0.1);
+    transform: translateY(-2px);
+  }
+
+  .day-num-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    gap: 0.3rem;
+    background: var(--ink);
+    color: var(--paper);
+    flex-shrink: 0;
+  }
+
+  .day-label {
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+
+  .day-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .day-body {
+    padding: 1.6rem 2rem;
+    min-width: 0;
+  }
+
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .day-route-line {
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--mist);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .stops {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .stop {
+    font-size: 0.78rem;
+    font-weight: 400;
+    padding: 0.3rem 0.7rem;
+    border-radius: 2rem;
+    border: 1px solid rgba(14,26,18,0.12);
+    color: var(--ink);
+    background: var(--cream);
+    display: flex; align-items: center; gap: 0.35rem;
+    transition: background 0.15s;
+  }
+
+  .stop.camp {
+    border-color: var(--moss);
+    color: var(--moss);
+    background: rgba(45,74,50,0.06);
+  }
+
+  .stop.castle {
+    border-color: var(--heather);
+    color: var(--heather);
+    background: rgba(107,79,122,0.06);
+  }
+
+  .stop.nature {
+    border-color: var(--slate);
+    color: var(--slate);
+    background: rgba(61,80,96,0.06);
+  }
+
+  .stop::before {
+    content: '';
+    display: inline-block;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+
+  .day-action-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.6rem;
+    border-left: 1px solid rgba(14,26,18,0.08);
+    flex-shrink: 0;
+  }
+
+  .map-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1.2rem;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+
+  .map-btn:hover { background: var(--moss); }
+
+  .map-btn svg {
+    width: 20px; height: 20px;
+    stroke: var(--gold-light);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ── COLOR ACCENTS per day ── */
+  .day-1 .day-num-col { background: #0e1a12; }
+  .day-2 .day-num-col { background: #1a2d3e; }
+  .day-3 .day-num-col { background: #2d1a3e; }
+  .day-4 .day-num-col { background: #3e1a1a; }
+  .day-5 .day-num-col { background: #1a2d1a; }
+  .day-6 .day-num-col { background: #2d2a14; }
+  .day-7 .day-num-col { background: #0e1a2e; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(245,240,232,0.4);
+    padding: 2.5rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+  }
+
+  footer .footer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--paper);
+    font-style: italic;
+  }
+
+  footer .footer-tagline {
+    color: var(--gold-light);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .hero-nav { padding: 1.5rem; }
+    .hero-content { padding: 2rem 1.5rem; }
+    .hero-stats { padding: 1.5rem; gap: 2rem; flex-wrap: wrap; }
+    .intro-strip { padding: 1rem 1.5rem; }
+    .days-section { padding: 3rem 1rem; }
+    .section-header { flex-direction: column; gap: 0.5rem; }
+    .day-card { grid-template-columns: 60px 1fr; }
+    .day-action-col { display: none; }
+    .day-body { padding: 1.2rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow  { animation: fadeUp 0.6s ease both; animation-delay: 0.1s; }
+  .hero-title    { animation: fadeUp 0.6s ease both; animation-delay: 0.25s; }
+  .hero-subtitle { animation: fadeUp 0.6s ease both; animation-delay: 0.4s; }
+  .hero-stats    { animation: fadeUp 0.6s ease both; animation-delay: 0.55s; }
+
+  .day-card {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.2s, box-shadow 0.2s;
+  }
+  .day-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .day-card:hover {
+    transform: translateY(-2px) !important;
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <nav class="hero-nav">
+    <div class="logo">Scotland Road Trip</div>
+    <div class="badges">
+      <span class="badge">7 Giorni</span>
+      <span class="badge">Highlands & Isole</span>
+    </div>
+  </nav>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Road Trip · Estate 2025</p>
+    <h1 class="hero-title">Wild<br><em>Scotland</em></h1>
+    <p class="hero-subtitle">
+      Da Edimburgo alle Highlands, dall'Isola di Skye a Glencoe —
+      sette giorni tra castelli medievali, loch leggendari e paesaggi che tolgono il respiro.
+    </p>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">7</div>
+      <div class="stat-label">Giorni</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">~1.400</div>
+      <div class="stat-label">Km totali</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">30+</div>
+      <div class="stat-label">Tappe</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1</div>
+      <div class="stat-label">Avventura</div>
+    </div>
+  </div>
+</header>
+
+<!-- ── STRIP ── -->
+<div class="intro-strip">
+  <div class="strip-item">Edinburgh</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">Balmoral</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">Inverness</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">Loch Ness</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">Eilean Donan</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">Isle of Skye</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">Quiraing</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">Fairy Pools</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">Glenfinnan Viaduct</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">Glencoe</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">Loch Lomond</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">Glasgow</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">The Kelpies</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">Edinburgh</div>
+</div>
+
+<!-- ── DAYS ── -->
+<section class="days-section">
+  <div class="section-header">
+    <h2 class="section-title">Il Percorso Giorno per Giorno</h2>
+    <span class="section-sub">Clicca su "Apri mappa" per ogni tappa</span>
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="day-card day-1">
+    <div class="day-num-col">
+      <span class="day-label">Day</span>
+      <span class="day-number">01</span>
+    </div>
+    <div class="day-body">
+      <h3 class="day-title">Edinburgh → Inverness via Perthshire</h3>
+      <p class="day-route-line">La strada verso le Highlands</p>
+      <div class="stops">
+        <span class="stop">Edinburgh</span>
+        <span class="stop nature">Pitlochry</span>
+        <span class="stop castle">Castello di Balmoral</span>
+        <span class="stop">Ballater</span>
+        <span class="stop nature">Inverness</span>
+        <span class="stop camp">Ardtower Caravan Park</span>
+      </div>
+    </div>
+    <div class="day-action-col">
+      <a class="map-btn" href="https://maps.app.goo.gl/nZLiDuKY4dfzKrde7" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Apri mappa
+      </a>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-card day-2">
+    <div class="day-num-col">
+      <span class="day-label">Day</span>
+      <span class="day-number">02</span>
+    </div>
+    <div class="day-body">
+      <h3 class="day-title">Inverness → Lochcarron via Loch Ness</h3>
+      <p class="day-route-line">Castelli, cascate e gole spettacolari</p>
+      <div class="stops">
+        <span class="stop castle">Castello di Urquhart</span>
+        <span class="stop nature">Loch Ness</span>
+        <span class="stop nature">Rogie Falls</span>
+        <span class="stop nature">Corrieshalloch Gorge</span>
+        <span class="stop">Lochcarron</span>
+        <span class="stop camp">The Wee Campsite</span>
+      </div>
+    </div>
+    <div class="day-action-col">
+      <a class="map-btn" href="https://maps.app.goo.gl/1dvoqGpzCStgCubS8" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Apri mappa
+      </a>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-card day-3">
+    <div class="day-num-col">
+      <span class="day-label">Day</span>
+      <span class="day-number">03</span>
+    </div>
+    <div class="day-body">
+      <h3 class="day-title">Lochcarron → Isle of Skye (Nord)</h3>
+      <p class="day-route-line">Ingresso sull'isola delle leggende</p>
+      <div class="stops">
+        <span class="stop castle">Eilean Donan Castle</span>
+        <span class="stop nature">Bride's Veil Falls</span>
+        <span class="stop nature">The Storr</span>
+        <span class="stop nature">Brother's Point</span>
+        <span class="stop nature">Quiraing</span>
+        <span class="stop castle">Duntulm Castle</span>
+        <span class="stop camp">Staffin Camping</span>
+      </div>
+    </div>
+    <div class="day-action-col">
+      <a class="map-btn" href="https://maps.app.goo.gl/Y5vyogSB8YG655jt8" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Apri mappa
+      </a>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day-card day-4">
+    <div class="day-num-col">
+      <span class="day-label">Day</span>
+      <span class="day-number">04</span>
+    </div>
+    <div class="day-body">
+      <h3 class="day-title">Isle of Skye — Da Nord a Sud</h3>
+      <p class="day-route-line">Castelli, falesie e piscine fatate</p>
+      <div class="stops">
+        <span class="stop">Duntulm</span>
+        <span class="stop castle">Dunvegan Castle</span>
+        <span class="stop nature">Neist Point</span>
+        <span class="stop nature">Fairy Pools</span>
+        <span class="stop camp">Sligachan Campsite</span>
+      </div>
+    </div>
+    <div class="day-action-col">
+      <a class="map-btn" href="https://maps.app.goo.gl/8cSBJtjvo9JNCnkR9" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Apri mappa
+      </a>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day-card day-5">
+    <div class="day-num-col">
+      <span class="day-label">Day</span>
+      <span class="day-number">05</span>
+    </div>
+    <div class="day-body">
+      <h3 class="day-title">Skye → Glencoe via Glenfinnan</h3>
+      <p class="day-route-line">Il viadotto di Harry Potter e la Valle delle lacrime</p>
+      <div class="stops">
+        <span class="stop nature">Sligachan Old Bridge</span>
+        <span class="stop castle">Eilean Donan Castle</span>
+        <span class="stop nature">Loch Duich</span>
+        <span class="stop nature">Glenfinnan Viaduct</span>
+        <span class="stop nature">Glencoe</span>
+      </div>
+    </div>
+    <div class="day-action-col">
+      <a class="map-btn" href="https://maps.app.goo.gl/8Uo4WJ6jCk3Ltn7N6" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Apri mappa
+      </a>
+    </div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div class="day-card day-6">
+    <div class="day-num-col">
+      <span class="day-label">Day</span>
+      <span class="day-number">06</span>
+    </div>
+    <div class="day-body">
+      <h3 class="day-title">Glencoe → Glasgow via Loch Lomond</h3>
+      <p class="day-route-line">Le tre sorelle e il loch più grande di Scozia</p>
+      <div class="stops">
+        <span class="stop nature">Glencoe Lochan</span>
+        <span class="stop nature">Three Sisters of Glencoe</span>
+        <span class="stop nature">Rannoch Moor</span>
+        <span class="stop">Bridge of Orchy</span>
+        <span class="stop nature">Loch Lomond</span>
+        <span class="stop">Glasgow</span>
+      </div>
+    </div>
+    <div class="day-action-col">
+      <a class="map-btn" href="https://maps.app.goo.gl/ykuRnsbGo3cxMcuM6" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Apri mappa
+      </a>
+    </div>
+  </div>
+
+  <!-- DAY 7 -->
+  <div class="day-card day-7">
+    <div class="day-num-col">
+      <span class="day-label">Day</span>
+      <span class="day-number">07</span>
+    </div>
+    <div class="day-body">
+      <h3 class="day-title">Glasgow → Edinburgh via The Kelpies</h3>
+      <p class="day-route-line">Ritorno alla capitale, con un'ultima sorpresa</p>
+      <div class="stops">
+        <span class="stop">Glasgow</span>
+        <span class="stop nature">The Kelpies — Falkirk</span>
+        <span class="stop">Edinburgh</span>
+      </div>
+    </div>
+    <div class="day-action-col">
+      <a class="map-btn" href="https://maps.app.goo.gl/TE9b8jTpCVLaGt8XA" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Apri mappa
+      </a>
+    </div>
+  </div>
+
+  <!-- LEGENDA -->
+  <div style="display:flex; gap:1.2rem; flex-wrap:wrap; margin-top:2.5rem; padding-top:1.5rem; border-top: 1px solid rgba(14,26,18,0.1);">
+    <span style="font-size:0.72rem; font-weight:500; letter-spacing:0.08em; color:#888; text-transform:uppercase; margin-right:0.5rem;">Legenda:</span>
+    <span class="stop">Città / Tappa</span>
+    <span class="stop castle">Castello</span>
+    <span class="stop nature">Natura / Panorama</span>
+    <span class="stop camp">Campeggio / Pernottamento</span>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div>
+    <div class="footer-title">Wild Scotland</div>
+    <div class="footer-tagline">7 giorni · ~1.400 km · infinite memorie</div>
+  </div>
+  <div style="text-align:right; line-height:1.8;">
+    <div>Edinburgh → Pitlochry → Inverness</div>
+    <div>Loch Ness → Skye → Glencoe → Glasgow</div>
+    <div style="color:var(--gold-light); margin-top:0.3rem;">Buon viaggio!</div>
+  </div>
+</footer>
+
+<script>
+  const cards = document.querySelectorAll('.day-card');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  cards.forEach(c => io.observe(c));
+</script>
+</body>
+</html>
